@@ -1,0 +1,19 @@
+[Unit]
+Description=JARVIS PC Agent
+After=network.target
+
+[Service]
+Type=simple
+User=%USER%
+WorkingDirectory=%AGENT_DIR%
+Environment=PYTHONUNBUFFERED=1
+Environment=JARVIS_AGENT_ID=pc-main
+Environment=JARVIS_BRAIN_URL=ws://YOUR_AWS_IP:8000/ws/agent/
+Environment=JARVIS_SCREENSHOT_DIR=%USERPROFILE%\JARVIS\screenshots
+Environment=JARVIS_DOWNLOAD_DIR=%USERPROFILE%\JARVIS\downloads
+ExecStart=%PYTHON_PATH% %AGENT_DIR%\main.py
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
